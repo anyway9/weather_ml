@@ -1,0 +1,370 @@
+@font-face {
+  font-family: "Weather Condensed";
+  src: url("data:font/woff2;base64,DISPLAY_FONT") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Weather Cursive";
+  src: url("data:font/woff2;base64,SCRIPT_FONT") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --whiteout: #fff;
+  --haze: #f5f5f5;
+  --ink: #1b1b1b;
+  --black-void: #000;
+  --twilight-blue: #426188;
+  --content-width: 1150px;
+  --edge: clamp(20px, 4vw, 48px);
+  --card-padding: 20px;
+}
+
+body,
+gradio-app,
+.gradio-container {
+  background: var(--black-void) !important;
+  color: var(--whiteout);
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif !important;
+}
+
+.gradio-container {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.gradio-container > .main,
+.gradio-container .wrap > .contain,
+.gradio-container > .main > .wrap {
+  width: 100%;
+  max-width: none !important;
+  padding: 0;
+}
+
+.gradio-container #weather-header,
+.gradio-container #weather-footer,
+.gradio-container #weather-header .html-container,
+.gradio-container #weather-footer .html-container {
+  margin: 0;
+  padding: 0;
+}
+
+.site-header {
+  background: var(--black-void);
+  border-bottom: 1px solid #222;
+}
+
+.site-header nav,
+.hero-inner,
+.site-footer {
+  width: min(calc(100% - 2 * var(--edge)), var(--content-width));
+  margin: 0 auto;
+}
+
+.site-header nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#weather-header .site-header a {
+  text-decoration: none;
+  color: var(--whiteout);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--whiteout);
+  border-radius: 8px;
+}
+
+.nav-action:hover {
+  background: #202020;
+}
+
+.hero {
+  min-height: clamp(420px, 49vw, 540px);
+  background: #09182a url("data:image/webp;base64,HERO_IMAGE") center 46% / cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  box-sizing: border-box;
+  padding: 34px var(--card-padding) 100px;
+}
+
+#weather-header .hero h1 {
+  color: var(--whiteout);
+  margin: 0;
+  font-weight: 900;
+}
+
+.hero-heading {
+  display: block;
+  font-family: "Weather Condensed", Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(78px, 12vw, 174px);
+  letter-spacing: -.043em;
+  line-height: .85;
+  text-transform: uppercase;
+}
+
+.hero-script {
+  display: block;
+  position: relative;
+  margin: -4px 0 0 4px;
+  color: var(--whiteout);
+  font-family: "Weather Cursive", cursive;
+  font-size: clamp(52px, 6.8vw, 96px);
+  font-weight: 500;
+  line-height: .98;
+}
+
+#weather-header .hero p {
+  max-width: 360px;
+  margin: 16px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--whiteout);
+}
+
+#photo-workspace {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 2 * var(--edge)), var(--content-width));
+  margin: -88px auto 0;
+  gap: 24px;
+  scroll-margin-top: 20px;
+}
+
+.gradio-container .haze-card {
+  --body-text-color: var(--ink);
+  --body-text-color-subdued: #525252;
+  min-width: 0;
+  padding: var(--card-padding);
+  gap: 18px;
+  background: var(--haze);
+  color: var(--ink);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.gradio-container .haze-card .html-container {
+  padding: 0;
+}
+
+.haze-card .card-title h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.haze-card .card-title p {
+  margin: 8px 0 0;
+  color: #525252;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.photo-placeholder {
+  display: grid;
+  min-height: 220px;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 11px;
+  text-align: center;
+}
+
+.upload-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #cacaca;
+  border-radius: 8px;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.photo-placeholder p {
+  margin: 0;
+  color: #414141;
+  font-size: 16px;
+}
+
+#photo-preview {
+  overflow: hidden;
+  background: #e6e6e6;
+  border: 0;
+  border-radius: 11px;
+}
+
+.photo-controls {
+  gap: 8px !important;
+}
+
+.gradio-container .photo-controls .light-action,
+.gradio-container .photo-controls .light-action button {
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--haze);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 42px;
+  box-shadow: none;
+}
+
+.gradio-container .photo-controls button.light-action:hover,
+.gradio-container .photo-controls .light-action button:hover {
+  background: #e7e7e7;
+}
+
+.nav-action:focus-visible,
+.site-name:focus-visible,
+.photo-controls button:focus-visible {
+  outline: 2px solid #7197c8;
+  outline-offset: 3px;
+}
+
+.haze-card #weather-result {
+  padding: 0;
+}
+
+.result-state,
+.winner {
+  margin: 0;
+  min-height: 68px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.result-error {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.winner {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.winner p {
+  margin: 0;
+  color: #525252;
+}
+
+.winner strong {
+  display: block;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.winner .winner-score {
+  color: var(--twilight-blue);
+  font-size: 26px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+
+.score-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.haze-card .score-label span {
+  color: var(--ink);
+}
+
+.score-track {
+  height: 2px;
+  margin-top: 5px;
+  background: #d8d8d8;
+}
+
+.score-track span {
+  display: block;
+  height: 100%;
+  background: var(--twilight-blue);
+}
+
+.site-footer {
+  padding: 32px 0 24px;
+  color: #b9b9b9;
+  font-size: 16px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 730px) {
+  :root {
+    --card-padding: 16px;
+  }
+  .site-header nav {
+    min-height: 60px;
+  }
+  .hero {
+    min-height: 370px;
+    background-position: 61% center;
+    background-blend-mode: multiply;
+    background-color: #8898af;
+  }
+  .hero-inner {
+    padding: 34px var(--card-padding) 64px;
+  }
+  .hero-heading {
+    font-size: clamp(70px, 17vw, 115px);
+  }
+  #photo-workspace {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: -44px;
+  }
+  .gradio-container .haze-card {
+    width: 100%;
+  }
+}
