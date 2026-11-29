@@ -137,15 +137,6 @@ gradio-app,
   line-height: .98;
 }
 
-#weather-header .hero p {
-  max-width: 360px;
-  margin: 16px 0 0;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--whiteout);
-}
-
 #photo-workspace {
   position: relative;
   z-index: 1;

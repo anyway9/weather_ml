@@ -19,7 +19,6 @@ HEADER = """
 <section class="hero" aria-labelledby="page-title">
   <div class="hero-inner">
     <h1 id="page-title"><span class="hero-heading">Погода</span> <span class="hero-script">по фото</span></h1>
-    <p>Загрузите дневной снимок с улицы. Модель определит, какая на нём погода.</p>
   </div>
 </section>
 """
