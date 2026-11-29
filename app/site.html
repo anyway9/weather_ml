@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погода по фото</title>
+  <style>
+    <!-- STYLES -->
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    #photo-workspace { display: flex; align-items: stretch; }
+    .haze-card { display: flex; flex: 1; flex-direction: column; }
+    #photo-preview { display: block; width: 100%; height: 220px; object-fit: contain; }
+    .photo-controls { display: flex; }
+    .photo-controls .light-action { flex: 1; padding: 8px; font-family: inherit; cursor: pointer; }
+    @media (max-width: 730px) { .haze-card { flex: auto; } }
+  </style>
+  <script src="/app.js" defer></script>
+</head>
+<body class="gradio-container">
+  <div id="weather-header"><!-- HEADER --></div>
+  <main id="photo-workspace">
+    <section class="haze-card" aria-labelledby="photo-title">
+      <div class="card-title">
+        <h2 id="photo-title">Фотография</h2>
+        <p>JPG, PNG или WebP · от 64 × 64 пикселей · до 4 МБ</p>
+      </div>
+      <div id="photo-placeholder" class="photo-placeholder">
+        <span class="upload-mark" aria-hidden="true">↑</span>
+        <p>Здесь появится загруженное фото</p>
+      </div>
+      <img id="photo-preview" alt="Загруженная фотография" hidden>
+      <div class="photo-controls">
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp"
+               data-max-bytes="<!-- MAX_UPLOAD_BYTES -->" hidden>
+        <button id="choose-photo" class="light-action" type="button">Выбрать фото</button>
+        <button id="reset-photo" class="light-action" type="button" hidden>Сбросить</button>
+      </div>
+    </section>
+    <section class="haze-card" aria-labelledby="result-title">
+      <div class="card-title"><h2 id="result-title">Результат</h2></div>
+      <div id="weather-result" aria-live="polite"><!-- RESULT --></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Курсовой проект · ResNet‑18</p></footer>
+</body>
+</html>

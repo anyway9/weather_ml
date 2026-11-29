@@ -53,6 +53,12 @@ Original wide 16:9 full-bleed website cover image, text-free. A photographic mid
 
 </details>
 
+### Развёртывание на Vercel
+
+Подключите репозиторий к проекту Vercel и выберите его корень как Root Directory. Vercel запускает приложение `app.server:app` из `pyproject.toml`. Сайт использует CPU и загружает готовые веса из `ml/runs/course/model.pt`, поэтому этот файл должен присутствовать в Git.
+
+В веб-версии на Vercel максимальный размер фото составляет 4 МБ. Обработка и распознавание проходят в рамках одного HTTP-запроса. На странице отображаются превью фотографии и оценки всех пяти классов.
+
 ### Сбор и очистка
 
 ```powershell

@@ -1,90 +1,23 @@
 """Локальное веб-приложение «Погода по фото»."""
 
 import argparse
-from base64 import b64encode
-from html import escape
 from pathlib import Path
 
 import gradio as gr
 from PIL import Image
 import torch
 
-from ml.weather_data import LABELS, MIN_SIDE, ROOT
-from ml.weather_image import as_rgb, check_size
-from ml.weather_model import load_model, predict_image
+from ml.weather_data import MIN_SIDE
+from ml.weather_model import load_model
 
-APP = Path(__file__).resolve().parent
-ASSETS = APP / "assets"
-MODEL = ROOT / "runs" / "course" / "model.pt"
+from .inference import MODEL, classify_photo
+from .presentation import HEADER, result_markup, style_sheet
+
 MAX_UPLOAD_SIZE = "15mb"
-MAX_PIXELS = 24_000_000
-PHOTO_FORMATS = ("JPEG", "PNG", "WEBP")
-
-HEADER = """
-<header id="top" class="site-header">
-  <nav aria-label="Навигация">
-    <a class="site-name" href="#top">Погода по фото</a>
-    <a class="nav-action" href="#photo-workspace">К загрузке <span aria-hidden="true">↓</span></a>
-  </nav>
-</header>
-<section class="hero" aria-labelledby="page-title">
-  <div class="hero-inner">
-    <h1 id="page-title"><span class="hero-heading">Погода</span> <span class="hero-script">по фото</span></h1>
-    <p>Загрузите дневной снимок с улицы. Модель определит, какая на нём погода.</p>
-  </div>
-</section>
-"""
-
-
-def style_sheet():
-    css = (APP / "style.css").read_text(encoding="utf-8")
-    for token, filename in (
-        ("HERO_IMAGE", "midnight-sky.webp"),
-        ("DISPLAY_FONT", "robotocondensed.woff2"),
-        ("SCRIPT_FONT", "caveat.woff2"),
-    ):
-        encoded = b64encode((ASSETS / filename).read_bytes()).decode("ascii")
-        css = css.replace(token, encoded)
-    return css
-
-
-def percent(score):
-    return f"{score * 100:.1f}".replace(".", ",") + "%"
-
-
-def result_markup(scores=None, error=None):
-    """Отображает пустой результат, оценки модели или ошибку загрузки."""
-    heading = '<p class="result-state">Результат появится после загрузки фото.</p>'
-    entries = [(label, None) for label in LABELS.values()]
-    if error:
-        heading = f'<p class="result-state result-error" role="alert">{escape(error)}</p>'
-    elif scores:
-        entries = list(scores.items())
-        label, score = entries[0]
-        heading = (
-            '<div class="winner">'
-            f'<p>Ответ модели<strong>{escape(label)}</strong></p>'
-            f'<p class="winner-score">{percent(score)}</p></div>'
-        )
-
-    rows = []
-    for label, score in entries:
-        value = percent(score) if score is not None else "—"
-        width = f"{100 * score:.4f}%" if score is not None else "0%"
-        rows.append(
-            f'<li><div class="score-label"><span>{escape(label)}</span><span>{value}</span></div>'
-            f'<div class="score-track" aria-hidden="true"><span style="width:{width}"></span></div></li>'
-        )
-    return f'<div aria-live="polite">{heading}<ul class="scores">{"".join(rows)}</ul></div>'
 
 
 def analyze_photo(path, model, classes):
-    with Image.open(path, formats=PHOTO_FORMATS) as opened:
-        check_size(opened)
-        if opened.width * opened.height > MAX_PIXELS:
-            raise ValueError("В изображении больше 24 мегапикселей. Уменьшите его и загрузите снова.")
-        photo = as_rgb(opened)
-    scores = predict_image(model, classes, photo)
+    photo, scores = classify_photo(path, model, classes)
     photo.thumbnail((1000, 650), Image.Resampling.LANCZOS)
     return photo, scores
 
@@ -100,10 +33,6 @@ def build_demo(model_path):
             thumbnail, scores = analyze_photo(path, model, classes)
         except ValueError as error:
             message = str(error)
-        except Image.DecompressionBombError:
-            message = "Изображение слишком большое. Уменьшите его и загрузите снова."
-        except (OSError, SyntaxError):
-            message = "Изображение не читается. Выберите фото в формате JPG, PNG или WebP."
         else:
             return (gr.update(value=thumbnail, visible=True), gr.update(visible=False),
                     result_markup(scores), gr.update(visible=True), gr.update(label="Заменить фото"))

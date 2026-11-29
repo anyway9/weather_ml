@@ -1,0 +1,10 @@
+.venv/
+**/__pycache__/
+ml/raw/
+ml/review/
+ml/data/
+ml/weights/
+ml/runs/*
+!ml/runs/course/
+ml/runs/course/*
+!ml/runs/course/model.pt
