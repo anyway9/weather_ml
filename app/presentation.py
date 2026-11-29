@@ -14,7 +14,6 @@ HEADER = """
 <header id="top" class="site-header">
   <nav aria-label="Навигация">
     <a class="site-name" href="#top">Погода по фото</a>
-    <a class="nav-action" href="#photo-workspace">К загрузке <span aria-hidden="true">↓</span></a>
   </nav>
 </header>
 <section class="hero" aria-labelledby="page-title">

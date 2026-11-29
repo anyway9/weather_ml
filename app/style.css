@@ -16,17 +16,39 @@
   --whiteout: #fff;
   --haze: #f5f5f5;
   --ink: #1b1b1b;
-  --black-void: #000;
+  --night-sky: #09182a;
+  --cover-image: url("data:image/webp;base64,HERO_IMAGE");
   --twilight-blue: #426188;
   --content-width: 1150px;
   --edge: clamp(20px, 4vw, 48px);
   --card-padding: 20px;
 }
 
+html {
+  background: var(--night-sky);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(3 10 20 / 28%), transparent 32%, rgb(3 10 20 / 62%) 100%),
+    linear-gradient(90deg, rgb(3 10 20 / 62%), rgb(3 10 20 / 18%) 58%, transparent 84%),
+    var(--cover-image) 64% 46% / cover no-repeat;
+}
+
 body,
 gradio-app,
 .gradio-container {
-  background: var(--black-void) !important;
+  background: transparent !important;
   color: var(--whiteout);
   margin: 0;
   font-family: Inter, system-ui, sans-serif !important;
@@ -55,8 +77,7 @@ gradio-app,
 }
 
 .site-header {
-  background: var(--black-void);
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
 }
 
 .site-header nav,
@@ -70,8 +91,6 @@ gradio-app,
   min-height: 72px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 #weather-header .site-header a {
@@ -81,22 +100,8 @@ gradio-app,
   font-weight: 500;
 }
 
-.nav-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 16px;
-  border: 1px solid var(--whiteout);
-  border-radius: 8px;
-}
-
-.nav-action:hover {
-  background: #202020;
-}
-
 .hero {
   min-height: clamp(420px, 49vw, 540px);
-  background: #09182a url("data:image/webp;base64,HERO_IMAGE") center 46% / cover no-repeat;
   display: flex;
   align-items: center;
 }
@@ -241,7 +246,6 @@ gradio-app,
   background: #e7e7e7;
 }
 
-.nav-action:focus-visible,
 .site-name:focus-visible,
 .photo-controls button:focus-visible {
   outline: 2px solid #7197c8;
@@ -332,12 +336,31 @@ gradio-app,
 
 .site-footer {
   padding: 32px 0 24px;
-  color: #b9b9b9;
+  color: #e1e6ec;
   font-size: 16px;
 }
 
 .site-footer p {
   margin: 0;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  body::before {
+    z-index: -2;
+    background:
+      linear-gradient(180deg, rgb(3 10 20 / 58%), rgb(3 10 20 / 78%)),
+      var(--cover-image) 64% 46% / cover no-repeat;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(3 10 20 / 48%), transparent 86%),
+      var(--cover-image) 78% top / max(100vw, 730px) auto no-repeat;
+    mask-image: linear-gradient(#000 min(34vw + 95px, 340px), transparent min(56vw + 120px, 520px));
+  }
 }
 
 @media (max-width: 730px) {
@@ -349,9 +372,6 @@ gradio-app,
   }
   .hero {
     min-height: 370px;
-    background-position: 61% center;
-    background-blend-mode: multiply;
-    background-color: #8898af;
   }
   .hero-inner {
     padding: 34px var(--card-padding) 64px;
